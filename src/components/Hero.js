@@ -23,7 +23,7 @@ export default function Hero() {
         <div className="hero-badge">Fresh & Fast Delivery</div>
 
         <h1 className="headline red-rose">
-          <span className="orange red-rose">Groceries</span> to Your Door
+          <span className="orange red-rose">The Market</span> at Your Door
         </h1>
 
         <p className="subtext">

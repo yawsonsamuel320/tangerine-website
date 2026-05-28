@@ -34,6 +34,17 @@
   <meta property="twitter:description"
     content="Order groceries quickly, track deliveries in real-time, and enjoy a smooth shopping experience with the Tangerine mobile app." />
   <meta property="twitter:image" content="https://tangerineshopper.com/tangerine-og.jpg" />
+
+  <script>
+  (function () {
+    const redirect = sessionStorage.redirect;
+    delete sessionStorage.redirect;
+
+    if (redirect && redirect !== location.href) {
+      history.replaceState(null, null, redirect);
+    }
+  })();
+</script>
 </head>
 
 <body>
