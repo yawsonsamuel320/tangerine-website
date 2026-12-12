@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.intelegance.tangerine",
+    "sha256_cert_fingerprints": ["C1:5F:6E:53:18:5B:09:01:31:98:01:4E:EF:12:5E:F4:74:A1:BA:C1:57:C1:B1:9C:01:CD:A6:DC:62:3E:5F:ED"]
+  }
+}]
