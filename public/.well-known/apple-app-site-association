@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": ["692XXC872F.com.intelegance.tangerine"],
+        "components": [{ "/": "/share/*" }],
+        "appID": "692XXC872F.com.intelegance.tangerine",
+        "paths": ["/share/*"]
+      }
+    ]
+  }
+}
