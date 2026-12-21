@@ -1,6 +1,7 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "Tangerine",
+  "name": "Tangerine: Market to Doorstep",
+  "description": "Shop markets, malls and local shops in Accra and get it delivered to your door.",
   "icons": [
     {
       "src": "favicon.ico",
@@ -18,8 +19,19 @@
       "sizes": "512x512"
     }
   ],
-  "start_url": ".",
+  "start_url": "/",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#ff9100",
+  "background_color": "#ffffff",
+  "related_applications": [
+    {
+      "platform": "play",
+      "url": "https://play.google.com/store/apps/details?id=com.intelegance.tangerine",
+      "id": "com.intelegance.tangerine"
+    },
+    {
+      "platform": "itunes",
+      "url": "https://apps.apple.com/us/app/tangerine-market-to-doorstep/id6753591027"
+    }
+  ]
 }

@@ -1,17 +1,20 @@
 {
   "files": {
-    "main.css": "/static/css/main.cc29b4cf.css",
-    "main.js": "/static/js/main.53c706fb.js",
+    "main.css": "/static/css/main.d032a15c.css",
+    "main.js": "/static/js/main.474c2837.js",
     "static/js/453.ca731456.chunk.js": "/static/js/453.ca731456.chunk.js",
-    "static/media/hero-bg.png": "/static/media/hero-bg.10d7d2f9088734003598.png",
-    "static/media/mobile-app.png": "/static/media/mobile-app.4cb34b4270a66440b314.png",
+    "static/media/girl-in-cart.webp": "/static/media/girl-in-cart.161f16dc0782f8f7cdd1.webp",
+    "static/media/phone-in-hand.webp": "/static/media/phone-in-hand.2a26b1aa960e737bbcdc.webp",
+    "static/media/shopper-cart.webp": "/static/media/shopper-cart.0f6e070ed347ccb01552.webp",
+    "static/media/delivery-rider.webp": "/static/media/delivery-rider.cf95f5ec29720e41ef27.webp",
+    "static/media/app-screen.webp": "/static/media/app-screen.d9bdfb4eb0d9ce4bc01d.webp",
     "index.html": "/index.html",
-    "main.cc29b4cf.css.map": "/static/css/main.cc29b4cf.css.map",
-    "main.53c706fb.js.map": "/static/js/main.53c706fb.js.map",
+    "main.d032a15c.css.map": "/static/css/main.d032a15c.css.map",
+    "main.474c2837.js.map": "/static/js/main.474c2837.js.map",
     "453.ca731456.chunk.js.map": "/static/js/453.ca731456.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.cc29b4cf.css",
-    "static/js/main.53c706fb.js"
+    "static/css/main.d032a15c.css",
+    "static/js/main.474c2837.js"
   ]
 }
