@@ -1,3 +1,7 @@
-# https://www.robotstxt.org/robotstxt.html
+# The production build replaces this (scripts/prerender.mjs).
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /cart/
+Disallow: /share/
+
+Sitemap: https://tangerineshopper.com/sitemap.xml

@@ -1,0 +1,80 @@
+.search {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 720px;
+  padding: 8px 8px 8px 32px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-pill);
+  background: #fff;
+  box-shadow: var(--shadow-search);
+  transition: box-shadow 0.2s var(--ease);
+}
+.search:hover { box-shadow: var(--shadow); }
+.search:focus-within { box-shadow: var(--shadow-lg); }
+
+.search-field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  cursor: text;
+}
+.search-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+.search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  padding: 2px 0;
+  background: transparent;
+  font-size: 16px;
+  color: var(--ink);
+  text-overflow: ellipsis;
+}
+.search input::placeholder { color: var(--ink-2); }
+.search input::-webkit-search-cancel-button { display: none; }
+
+.search-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+  height: 52px;
+  min-width: 52px;
+  padding: 0 18px;
+  border-radius: var(--r-pill);
+  background: var(--brand-gradient);
+  color: #fff;
+  font-weight: 600;
+  transition: transform 0.1s var(--ease), box-shadow 0.2s, padding 0.25s var(--ease);
+}
+/* Round until you start searching, then it grows a label (like Airbnb's). */
+.search-btn-text {
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  margin-left: -8px;
+  transition: max-width 0.25s var(--ease), opacity 0.2s, margin 0.25s var(--ease);
+}
+.search:focus-within .search-btn-text { max-width: 80px; opacity: 1; margin-left: 0; }
+.search:not(:focus-within) .search-btn { padding: 0; }
+.search-btn:hover { box-shadow: 0 4px 14px rgba(242, 107, 0, 0.35); }
+.search-btn:active { transform: scale(0.95); }
+
+.search-compact {
+  padding: 6px 6px 6px 20px;
+  box-shadow: var(--shadow-sm), 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+.search-compact input { font-size: 14px; font-weight: 500; }
+.search-compact .search-btn { height: 34px; min-width: 34px; padding: 0; }
+
+@media (max-width: 559px) {
+  .search { padding-left: 20px; }
+  .search-btn-text { display: none; }
+  .search-btn { padding: 0; height: 48px; min-width: 48px; }
+}
+.search-field { text-align: left; }

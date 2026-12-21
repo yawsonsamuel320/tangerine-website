@@ -1,0 +1,90 @@
+.site-footer {
+  margin-top: 64px;
+  background: var(--surface-2);
+  border-top: 1px solid var(--line-2);
+}
+
+/* ---------- Explore (Airbnb's "Inspiration for future getaways") ---------- */
+
+.footer-explore { padding-top: 48px; }
+.footer-tabs {
+  display: flex;
+  gap: 32px;
+  margin-top: 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--line);
+}
+.footer-tabs::-webkit-scrollbar { display: none; }
+.footer-tab {
+  flex-shrink: 0;
+  padding: 12px 0 14px;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink-2);
+  transition: color 0.2s, border-color 0.2s;
+}
+.footer-tab:hover { color: var(--ink); }
+.footer-tab.is-active { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
+
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 24px;
+  padding: 32px 0 48px;
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 744px) { .footer-links { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1128px) { .footer-links { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.footer-links[hidden] { display: none; }
+.footer-links a { display: flex; flex-direction: column; font-size: 15px; line-height: 1.35; }
+.footer-links strong {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.footer-links span { color: var(--ink-2); }
+.footer-links a:hover strong { text-decoration: underline; }
+.footer-more { font-weight: 600 !important; text-decoration: underline; justify-content: center; }
+
+/* ---------- Columns ---------- */
+
+.footer-cols {
+  display: grid;
+  gap: 32px 24px;
+  grid-template-columns: 1fr;
+  padding: 48px 0;
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 744px) { .footer-cols { grid-template-columns: repeat(3, 1fr); } }
+
+.footer-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.footer-cols li { margin: 14px 0; }
+.footer-cols a { font-size: 15px; color: var(--ink); }
+.footer-cols a:hover { text-decoration: underline; }
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 0;
+}
+.footer-social { display: flex; gap: 8px; }
+.footer-social a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+}
+.footer-social a:hover { background: var(--surface-3); }

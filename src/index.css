@@ -1,25 +1,499 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+/* ==========================================================================
+   Tangerine design system
+   Neutral, photo-led and roomy. Orange is used sparingly: primary actions,
+   the logo and small accents. Everything else is greys.
+   ========================================================================== */
 
-* {
-  margin: 0;
-  padding: 0;
+:root {
+  /* Brand */
+  --orange: #ff9100;          /* app brand colour (AppTheme.primary) */
+  --orange-600: #f07800;
+  --orange-700: #c25e00;      /* orange text on white: passes AA */
+  --orange-50: #fff6eb;
+  --orange-100: #ffe9cc;
+  --brand-gradient: linear-gradient(90deg, #ff9100 0%, #f26b00 100%);
+
+  /* Neutrals */
+  --ink: #222222;
+  --ink-2: #6a6a6a;
+  --ink-3: #929292;
+  --line: #dddddd;
+  --line-2: #ebebeb;
+  --surface: #ffffff;
+  --surface-2: #f7f7f7;
+  --surface-3: #f2f2f2;
+  --surface-warm: #f6f3ef;    /* warm grey for banners (Airbnb's "Curious about hosting?" card) */
+
+  --success: #008a05;
+  --danger: #c13515;
+
+  /* Type */
+  --font: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  /* Shape */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-card: 20px;             /* photo cards */
+  --r-xl: 28px;               /* big panels and banners */
+  --r-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 8px 28px rgba(0, 0, 0, 0.18);
+  --shadow-search: 0 3px 12px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.08);
+
+  /* Layout */
+  --max: 1280px;
+  --max-narrow: 960px;
+  --gutter: 24px;
+  --header-h: 80px;
+
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (min-width: 744px) {
+  :root { --gutter: 40px; }
+}
+@media (min-width: 1128px) {
+  :root { --gutter: 80px; }
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  font-family: "Poppins", sans-serif;
 }
 
 html {
-  scroll-behavior: smooth;
-}
-
-.red-rose {
-  font-family: 'Red Rose', cursive;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 16px);
 }
 
 body {
-  background-color: #fff;
-  color: #1A1A1A;
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, p, ul, ol, figure {
+  margin: 0;
+}
+ul, ol { padding: 0; list-style: none; }
+
+img { display: block; max-width: 100%; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
 }
 
 button {
   cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
 }
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection { background: var(--orange-100); }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Layout ---------- */
+
+.container {
+  width: 100%;
+  max-width: calc(var(--max) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* Vertical only, so they combine with .container's side padding */
+.section { padding-top: 48px; padding-bottom: 48px; }
+.section-lg { padding-top: 80px; padding-bottom: 80px; }
+@media (min-width: 744px) {
+  .section { padding-top: 48px; padding-bottom: 48px; }
+  .section-lg { padding-top: 128px; padding-bottom: 128px; }
+}
+.divider {
+  border: 0;
+  border-top: 1px solid var(--line-2);
+  margin: 0;
+}
+
+/* ---------- Type ---------- */
+
+.display {
+  font-size: clamp(40px, 5.8vw, 76px);
+  line-height: 1.04;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+/* Big centred section titles: "Join millions of hosts on Airbnb" */
+.h1 {
+  font-size: clamp(32px, 4.4vw, 56px);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+/* Row titles: "Available in Aburi this weekend" */
+.h2 {
+  font-size: clamp(20px, 1.9vw, 24px);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.h3 {
+  font-size: clamp(18px, 1.7vw, 22px);
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.lead {
+  font-size: clamp(18px, 1.8vw, 22px);
+  line-height: 1.45;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.center { text-align: center; margin-left: auto; margin-right: auto; }
+.narrow { max-width: var(--max-narrow); margin-left: auto; margin-right: auto; }
+.muted { color: var(--ink-2); }
+.small { font-size: 14px; }
+.tiny { font-size: 12px; }
+.accent { color: var(--orange-700); }
+.brand-text {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: var(--r-pill);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1;
+  white-space: nowrap;
+  transition: transform 0.1s var(--ease), box-shadow 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active { transform: scale(0.97); }
+.btn[disabled] { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+.btn-primary {
+  color: #fff;
+  background: var(--brand-gradient);
+  text-shadow: 0 1px 1px rgba(150, 60, 0, 0.25);
+}
+.btn-primary:hover { box-shadow: 0 6px 18px rgba(242, 107, 0, 0.3); }
+
+.btn-dark { color: #fff; background: var(--ink); }
+.btn-dark:hover { background: #000; }
+
+.btn-outline {
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--ink);
+}
+.btn-outline:hover { background: var(--surface-2); }
+
+.btn-ghost {
+  color: var(--ink);
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 0 8px;
+}
+.btn-ghost:hover { background: var(--surface-2); }
+
+.btn-lg { min-height: 56px; padding: 0 32px; font-size: 18px; }
+/* Wide, centred page actions: "Find a co-host" */
+.btn-xl { min-height: 64px; min-width: min(300px, 100%); padding: 0 40px; font-size: 18px; }
+.btn-sm { min-height: 36px; padding: 0 16px; font-size: 14px; }
+.btn-block { width: 100%; }
+.btn-pill { border-radius: var(--r-pill); }
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #fff;
+  transition: border-color 0.2s, transform 0.1s, box-shadow 0.2s;
+}
+.icon-btn:hover { box-shadow: var(--shadow-sm), 0 2px 6px rgba(0, 0, 0, 0.1); }
+/* Grey circle next to a row title, and the header's round buttons */
+.icon-btn-soft {
+  border: 0;
+  background: var(--surface-3);
+}
+.icon-btn-soft:hover { background: var(--line-2); box-shadow: none; }
+.icon-btn:active { transform: scale(0.92); }
+.icon-btn[disabled] { opacity: 0.3; cursor: not-allowed; }
+
+.link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Chips ---------- */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  background: #fff;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.chip:hover { border-color: var(--ink); }
+.chip.is-active {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--ink);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+.badge-orange { background: var(--orange-50); color: var(--orange-700); box-shadow: none; }
+.badge-soft { background: var(--surface-3); box-shadow: none; }
+
+.scroll-row {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  padding-bottom: 4px;
+}
+.scroll-row::-webkit-scrollbar { display: none; }
+.scroll-row > * { scroll-snap-align: start; flex-shrink: 0; }
+
+/* ---------- Grids ---------- */
+
+.grid {
+  display: grid;
+  gap: 32px 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 744px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1128px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1440px) { .grid-wide { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 559px) { .grid { gap: 24px 12px; } }
+
+.grid-stores {
+  display: grid;
+  gap: 32px 24px;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+@media (min-width: 560px) { .grid-stores { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 950px) { .grid-stores { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { .grid-stores { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ---------- Section heading row ---------- */
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.section-head p { margin-top: 2px; }
+.section-head-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.section-head-title .icon-btn { flex-shrink: 0; }
+.section-head-nav { display: none; gap: 8px; }
+@media (min-width: 744px) { .section-head-nav { display: flex; } }
+
+/* ---------- Carousel rows (Airbnb's "Homes in Tema") ---------- */
+
+.row-track {
+  --cols: 2.15;
+  --gap: 12px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - var(--gap) * (var(--cols) - 1)) / var(--cols));
+  gap: var(--gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  /* bleed to the screen edge on phones so the next card peeks in */
+  margin: 0 calc(var(--gutter) * -1);
+  padding: 0 var(--gutter) 4px;
+  scroll-padding: 0 var(--gutter);
+}
+.row-track::-webkit-scrollbar { display: none; }
+.row-track > * { scroll-snap-align: start; }
+@media (min-width: 560px) { .row-track { --cols: 3.2; } }
+@media (min-width: 744px) {
+  .row-track { --cols: 4; --gap: 16px; margin: 0; padding: 0 0 4px; scroll-padding: 0; }
+}
+@media (min-width: 1128px) { .row-track { --cols: 5; --gap: 20px; } }
+@media (min-width: 1440px) { .row-track { --cols: 6; } }
+.row-track-stores { --cols: 1.3; }
+@media (min-width: 560px) { .row-track-stores { --cols: 2.2; } }
+@media (min-width: 744px) { .row-track-stores { --cols: 3; } }
+@media (min-width: 1128px) { .row-track-stores { --cols: 4; } }
+
+/* ---------- Feature tile icon (grey rounded square) ---------- */
+
+.tile-icon {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 24px;
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.tile-icon svg { width: 40px; height: 40px; stroke-width: 1.5; }
+
+/* ---------- Check list (AirCover-style rows) ---------- */
+
+.check-list { max-width: 720px; margin: 0 auto; }
+.check-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 0;
+  font-size: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.check-list li:last-child { border-bottom: 0; }
+.check-list svg { flex-shrink: 0; color: var(--success); }
+
+/* ---------- Banner card ---------- */
+
+.banner {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 20px;
+  padding: 28px;
+  border-radius: var(--r-xl);
+  background: var(--surface-warm);
+  overflow: hidden;
+}
+.banner-art { display: none; }
+.banner p { color: var(--ink-2); margin-top: 4px; font-size: 17px; }
+.banner .btn { justify-self: start; }
+@media (min-width: 744px) {
+  .banner {
+    grid-template-columns: auto 1fr auto;
+    gap: 32px;
+    padding: 0 48px 0 32px;
+    min-height: 176px;
+  }
+  .banner-art { display: block; align-self: end; height: 168px; width: auto; }
+  .banner .btn { justify-self: end; }
+}
+
+/* ---------- Skeletons ---------- */
+
+.skel {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-3);
+  border-radius: var(--r-sm);
+}
+.skel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  animation: skel 1.4s var(--ease) infinite;
+}
+@keyframes skel {
+  to { transform: translateX(100%); }
+}
+
+/* ---------- Motion ---------- */
+
+.fade-in { animation: fade-in 0.4s var(--ease) both; }
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Rows ---------- */
+
+.row { padding-top: 24px; padding-bottom: 24px; }
+@media (min-width: 744px) { .row { padding-top: 28px; padding-bottom: 28px; } }
+.section-head-link { display: inline-flex; align-items: center; gap: 12px; }
+.section-head-link:hover .icon-btn { background: var(--line-2); }

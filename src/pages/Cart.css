@@ -1,0 +1,111 @@
+.cart-page { padding-top: 32px; padding-bottom: 48px; }
+
+.cart-layout {
+  display: grid;
+  gap: 40px;
+  grid-template-columns: 1fr;
+  margin-top: 24px;
+}
+@media (min-width: 950px) {
+  .cart-layout { grid-template-columns: minmax(0, 1fr) 400px; gap: 72px; }
+}
+
+.cart-group {
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--line-2);
+}
+.cart-group h2 a { text-decoration: underline; text-underline-offset: 3px; }
+
+.cart-line {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) auto;
+  gap: 16px;
+  padding-top: 20px;
+}
+.cart-thumb {
+  width: 88px;
+  height: 88px;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  background: #fff;
+}
+.cart-thumb .photo { background: #fff; }
+.cart-thumb img { object-fit: contain !important; padding: 8%; }
+.cart-line-name { font-weight: 600; line-height: 1.3; }
+.cart-line-name:hover { text-decoration: underline; }
+.cart-line-actions { margin-top: 10px; }
+.cart-line-total { font-weight: 600; white-space: nowrap; }
+
+.cart-summary { display: flex; flex-direction: column; gap: 16px; }
+@media (min-width: 950px) {
+  .cart-summary { position: sticky; top: calc(var(--header-h) + 24px); align-self: start; }
+}
+.cart-summary .panel { display: flex; flex-direction: column; gap: 16px; }
+.cart-summary .panel h2 { margin-bottom: 0; }
+
+.cart-totals { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.cart-totals div { display: flex; justify-content: space-between; gap: 16px; }
+.cart-totals dt { color: var(--ink); }
+.cart-totals dd { margin: 0; }
+.cart-totals-sum {
+  padding-top: 14px;
+  margin-top: 4px;
+  border-top: 1px solid var(--line-2);
+  font-weight: 700;
+}
+.cart-fine { text-align: center; }
+.cart-error {
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  background: #fff1ee;
+  color: var(--danger);
+  font-size: 14px;
+}
+.cart-secure { display: flex; gap: 10px; align-items: flex-start; padding: 0 4px; }
+.cart-secure svg { flex-shrink: 0; }
+
+.cart-summary .loader { padding: 24px 0; }
+.cart-summary .loader-mark { width: 64px; height: 64px; }
+.cart-summary .loader-mark svg { width: 40px; height: 40px; }
+
+/* ---------- Handoff ---------- */
+
+.handoff { display: flex; flex-direction: column; gap: 14px; }
+.handoff-ok {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--success);
+}
+.handoff-qr {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.handoff-qr ol {
+  list-style: decimal;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--ink-2);
+}
+.handoff-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.handoff-get {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+.handoff-noapp summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+.handoff-noapp .store-badges { margin-top: 12px; }
+.handoff-noapp .store-badge { height: 44px; }
+.handoff-noapp .store-badge strong { font-size: 15px; }
+@media (max-width: 400px) {
+  .handoff-qr { flex-direction: column; }
+}

@@ -4,6 +4,11 @@ on:
   push:
     branches:
       - main
+  # Rebuild every 6 hours so new shops, products and prices reach the
+  # pre-rendered pages, catalog.json and sitemap.xml.
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write

@@ -21,3 +21,6 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# written by scripts/dev-catalog.mjs for `npm start`
+/public/catalog.json
